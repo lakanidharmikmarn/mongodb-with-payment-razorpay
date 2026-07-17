@@ -2,6 +2,13 @@ import mongoose from "mongoose";
 
 const paymentSchema = new mongoose.Schema(
     {
+
+
+        // amount: {
+        //     type: Number,
+        //     required: true,
+        // },
+
         order_id: {
             type: String,
             required: true,
@@ -9,7 +16,7 @@ const paymentSchema = new mongoose.Schema(
 
         payment_id: {
             type: String,
-            required: true,
+            // required: true,
         },
 
         signature: {
@@ -17,16 +24,11 @@ const paymentSchema = new mongoose.Schema(
             required: true,
         },
 
-        status: {
-            type: String,
-            required: true,
-            trim: true,
-        },
-
-        user_id: {
-            type: String,
-            required: true,
-        },
+        // status: {
+        //     type: String,
+        //     required: true,
+        //     trim: true,
+        // },
     },
     {
         timestamps: true,
