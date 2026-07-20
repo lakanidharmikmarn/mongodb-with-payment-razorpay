@@ -5,14 +5,30 @@ import mongoose from "mongoose";
 import app from "./app.js";
 
 
-mongoose.connect(process.env.MONGODB_URI)
-    .then(() => {
+const connectMongo = async () => {
+    try {
+        if (!process.env.MONGODB_URI) {
+            console.warn("MONGODB_URI is not configured.");
+            return;
+        }
 
-        console.log("MongoDB Connected");
-
-        app.listen(process.env.PORT, () => {
-            console.log(`Server is running on port ${process.env.PORT}`);
-        })
-    }).catch((error) => {
+        if (mongoose.connection.readyState === 0) {
+            await mongoose.connect(process.env.MONGODB_URI);
+            console.log("MongoDB Connected");
+        }
+    } catch (error) {
         console.error("Database connection failed", error);
-    })
+    }
+};
+
+connectMongo();
+
+if (process.env.VERCEL !== "1") {
+    const port = process.env.PORT || 3000;
+
+    app.listen(port, () => {
+        console.log(`Server is running on port ${port}`);
+    });
+}
+
+export default app;
