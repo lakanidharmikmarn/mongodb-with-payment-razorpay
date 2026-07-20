@@ -12,6 +12,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan("dev"));
 
+
+app.get("/", (req, res) => {
+    res.send("API Working");
+});
+
 app.use("/api/v1", routes);
 
 export default app;
