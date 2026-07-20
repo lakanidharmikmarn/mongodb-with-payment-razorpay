@@ -7,7 +7,11 @@ import routes from "./src/routes/index.js";
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: 'https://razorpay-front.vercel.app',
+    optionsSuccessStatus: 200,
+    credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan("dev"));
